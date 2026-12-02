@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pallipati Israel — Computer Science and Engineering student at IIT (ISM) Dhanbad. Full-stack development, problem solving and software engineering projects." />
+  <meta name="theme-color" content="#0a0e1a" />
+  <title>Pallipati Israel | Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#090d19;--bg2:#0f1628;--bg3:#151e35;--accent:#65a0ff;--purple:#9165ed;--mint:#51dfb5;--text:#edf1ff;--muted:#9aa6c2;--border:rgba(101,160,255,.18);--card:rgba(21,30,53,.82);--grad:linear-gradient(135deg,#65a0ff,#9165ed)}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;line-height:1.65;overflow-x:hidden}
+    a{color:inherit}
+    .container{width:min(1080px,calc(100% - 40px));margin:auto}
+    nav{position:fixed;inset:0 0 auto;z-index:100;background:rgba(9,13,25,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font:500 1.05rem 'JetBrains Mono',monospace;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .nav-links{display:flex;align-items:center;gap:1.7rem;list-style:none}
+    .nav-links a{font-size:.88rem;color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent)}
+    .menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.45rem .7rem;font-size:1.1rem}
+    .hero{min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;padding:120px 0 75px;text-align:center}
+    .glow{position:absolute;width:540px;height:540px;border-radius:50%;filter:blur(2px);pointer-events:none}
+    .glow.one{background:radial-gradient(circle,rgba(101,160,255,.16),transparent 68%);top:0;left:-190px}
+    .glow.two{background:radial-gradient(circle,rgba(145,101,237,.15),transparent 68%);right:-180px;bottom:-100px}
+    .hero-content{position:relative;z-index:1;max-width:850px}
+    .eyebrow{display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(81,223,181,.3);background:rgba(81,223,181,.08);color:var(--mint);padding:.38rem .9rem;border-radius:99px;font: .76rem 'JetBrains Mono',monospace;letter-spacing:.04em;margin-bottom:1.5rem}
+    h1{font-size:clamp(2.8rem,8vw,5.5rem);line-height:1.08;letter-spacing:-.055em;margin-bottom:1rem;background:linear-gradient(130deg,#fff 25%,#8db9ff 72%,#b69af9);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-sub{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--muted);max-width:740px;margin:0 auto 2rem}
+    .hero-sub strong{color:var(--accent);font-weight:600}
+    .actions{display:flex;justify-content:center;gap:.85rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.78rem 1.35rem;border-radius:9px;text-decoration:none;font-weight:600;font-size:.9rem;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .primary{background:var(--grad);color:white;box-shadow:0 8px 28px rgba(101,160,255,.22)}
+    .secondary{border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,.02)}
+    .secondary:hover{border-color:var(--accent);color:var(--accent)}
+    .stats{display:flex;justify-content:center;gap:clamp(1.3rem,5vw,3.5rem);flex-wrap:wrap;margin-top:3.4rem}
+    .stat strong{display:block;font:700 1.8rem 'JetBrains Mono',monospace;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .stat span{font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    section{padding:88px 0}
+    .alt{background:var(--bg2)}
+    .section-kicker{display:block;color:var(--accent);font: .75rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem}
+    .section-title{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.035em;margin-bottom:2.4rem}
+    .section-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:start}
+    .about-copy p{color:var(--muted);margin-bottom:1rem;line-height:1.85}
+    .contact-list{display:grid;gap:.7rem;margin-top:1.5rem}
+    .contact-list a,.contact-list span{color:var(--muted);text-decoration:none;font-size:.9rem;overflow-wrap:anywhere}
+    .contact-list a:hover{color:var(--accent)}
+    .contact-list b{display:inline-block;width:28px;color:var(--accent)}
+    .edu-list{display:grid;gap:1rem}
+    .edu-card,.skill-card,.project-card,.achievement{background:var(--card);border:1px solid var(--border);border-radius:14px}
+    .edu-card{padding:1.25rem 1.4rem;position:relative;overflow:hidden}
+    .edu-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--grad)}
+    .edu-card h3{font-size:.98rem;margin-bottom:.2rem}
+    .edu-card .school{color:var(--accent);font-size:.88rem}
+    .meta{font: .75rem 'JetBrains Mono',monospace;color:var(--muted);margin-top:.35rem}
+    .skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .skill-card{padding:1.35rem}
+    .skill-card h3{font:500 .78rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.9rem}
+    .tags{display:flex;flex-wrap:wrap;gap:.5rem}
+    .tag{font: .77rem 'JetBrains Mono',monospace;color:#e5edff;padding:.34rem .65rem;border:1px solid rgba(101,160,255,.2);background:rgba(101,160,255,.08);border-radius:6px}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+    .project-card{padding:1.6rem;transition:transform .25s,border-color .25s,box-shadow .25s;background:var(--bg3)}
+    .project-card:hover{transform:translateY(-4px);border-color:rgba(101,160,255,.55);box-shadow:0 16px 40px rgba(0,0,0,.18)}
+    .project-top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:.85rem}
+    .project-card h3{font-size:1.05rem;line-height:1.4}
+    .date{white-space:nowrap;color:var(--muted);font: .7rem 'JetBrains Mono',monospace}
+    .project-desc{color:var(--muted);font-size:.88rem;line-height:1.75;margin-bottom:.9rem}
+    .project-card ul{list-style:none;margin:0 0 1.2rem}
+    .project-card li{position:relative;padding:.3rem 0 .3rem 1rem;color:var(--muted);font-size:.82rem;line-height:1.65}
+    .project-card li:before{content:"›";position:absolute;left:0;color:var(--mint);font-weight:700}
+    .project-card li strong{color:var(--mint)}
+    .stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+    .stack span{font: .7rem 'JetBrains Mono',monospace;color:#cbbcff;background:rgba(145,101,237,.12);border:1px solid rgba(145,101,237,.24);padding:.25rem .55rem;border-radius:5px}
+    .project-link{display:inline-block;margin-top:1rem;color:var(--accent);text-decoration:none;font-size:.83rem}
+    .project-link:hover{text-decoration:underline}
+    .ach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .achievement{padding:1.3rem;text-align:center;transition:transform .2s,border-color .2s}
+    .achievement:hover{transform:translateY(-3px);border-color:var(--mint)}
+    .achievement .icon{font-size:1.6rem;margin-bottom:.55rem}
+    .achievement h3{font-size:.9rem;margin-bottom:.3rem}
+    .achievement p{font-size:.78rem;color:var(--muted);line-height:1.6}
+    .cta-panel{border:1px solid var(--border);border-radius:18px;padding:2rem;background:linear-gradient(120deg,rgba(101,160,255,.1),rgba(145,101,237,.1));display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
+    .cta-panel p{color:var(--muted);font-size:.9rem;margin-top:.35rem}
+    footer{padding:2rem 0;border-top:1px solid var(--border);background:var(--bg2);text-align:center;color:var(--muted);font-size:.82rem}
+    footer a{color:var(--accent);text-decoration:none}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:760px){
+      .menu-toggle{display:block}
+      .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(9,13,25,.98);padding:1rem 20px 1.3rem;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:1rem}
+      .nav-links.open{display:flex}
+      .about-grid,.projects-grid{grid-template-columns:1fr}
+      .ach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .cta-panel{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:520px){
+      .container{width:min(100% - 30px,1080px)}
+      section{padding:70px 0}
+      .skills-grid,.ach-grid{grid-template-columns:1fr}
+      .project-top{flex-direction:column;gap:.25rem}
+      .stats{gap:1.2rem}
+      .stat{min-width:105px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="#home">israel.dev</a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li><li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="glow one"></div><div class="glow two"></div>
+      <div class="container hero-content">
+        <div class="eyebrow">✦ Open to Software Engineering Opportunities</div>
+        <h1>Pallipati Israel</h1>
+        <p class="hero-sub">Computer Science &amp; Engineering student at <strong>IIT (ISM) Dhanbad</strong> · Full-Stack Developer · Problem Solver</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore Projects ↓</a>
+          <a class="btn secondary" href="mailto:israelpallipati@gmail.com">Contact Me ↗</a>
+          <a class="btn secondary" href="Resume_Offcampus.pdf" download>Download Resume ↓</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>200+</strong><span>Codeforces problems</span></div>
+          <div class="stat"><strong>50+</strong><span>HackerRank challenges</span></div>
+          <div class="stat"><strong>3★</strong><span>HackerRank Gold</span></div>
+          <div class="stat"><strong>93.7%</strong><span>Class XII</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="about">
+      <div class="container">
+        <span class="section-kicker">01 — About</span>
+        <h2 class="section-title">A little <span>about me</span></h2>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>I am a Computer Science and Engineering undergraduate at IIT (ISM) Dhanbad, graduating in 2027. I enjoy building practical software, exploring full-stack development and solving algorithmic problems.</p>
+            <p>My project work includes an AI-powered conversational chatbot with real-time streaming and multimodal support, along with an interactive CPU scheduling simulator. I am interested in opportunities where I can learn, collaborate and contribute to useful software products.</p>
+            <div class="contact-list">
+              <div><b>✉</b><a href="mailto:israelpallipati@gmail.com">israelpallipati@gmail.com</a></div>
+              <div><b>☎</b><a href="tel:+918885823888">+91 8885823888</a></div>
+              <div><b>in</b><a href="https://www.linkedin.com/in/pallipati-israel1234/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></div>
+              <div><b>⌘</b><a href="https://github.com/IS3004" target="_blank" rel="noopener noreferrer">github.com/IS3004</a></div>
+            </div>
+          </div>
+          <div class="edu-list reveal">
+            <article class="edu-card">
+              <h3>B.Tech — Computer Science and Engineering</h3>
+              <div class="school">Indian Institute of Technology (ISM) Dhanbad</div>
+              <div class="meta">Dhanbad, Jharkhand · Expected May 2027</div>
+            </article>
+            <article class="edu-card">
+              <h3>Class XII — 93.7%</h3>
+              <div class="school">Narayana Junior College</div>
+              <div class="meta">Hyderabad, Telangana · May 2022</div>
+            </article>
+            <article class="edu-card">
+              <h3>Relevant Coursework</h3>
+              <div class="school">Core Computer Science</div>
+              <div class="meta">Data Structures &amp; Algorithms · OOP · Operating Systems · DBMS · Computer Networks</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <span class="section-kicker">02 — Skills</span>
+        <h2 class="section-title">Technical <span>toolkit</span></h2>
+        <div class="skills-grid reveal">
+          <article class="skill-card"><h3>Programming Languages</h3><div class="tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Python</span></div></article>
+          <article class="skill-card"><h3>Web &amp; Backend</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span></div></article>
+          <article class="skill-card"><h3>Databases &amp; Platforms</h3><div class="tags"><span class="tag">MongoDB</span><span class="tag">ImageKit</span><span class="tag">Clerk Authentication</span></div></article>
+          <article class="skill-card"><h3>CS Concepts &amp; Tools</h3><div class="tags"><span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">Operating Systems</span><span class="tag">Linux</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Ubuntu</span><span class="tag">Google Colab</span><span class="tag">Jupyter</span><span class="tag">Android Studio</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="projects">
+      <div class="container">
+        <span class="section-kicker">03 — Projects</span>
+        <h2 class="section-title">Things I've <span>built</span></h2>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-top"><h3>🤖 AI-Powered Conversational Chatbot Platform</h3><span class="date">Oct 2024</span></div>
+            <p class="project-desc">A full-stack chatbot platform delivering real-time, multi-persona conversations with secure authentication and multimodal input support.</p>
+            <ul>
+              <li>Built a fault-tolerant AI inference pipeline with automatic model fallback, exponential backoff retries and robust error handling, achieving <strong>99% successful request completion</strong> during transient API failures.</li>
+              <li>Implemented Server-Sent Events (SSE) for streaming responses and optimized backend processing, improving perceived response latency by up to <strong>40%</strong>.</li>
+              <li>Integrated ImageKit uploads and multimodal AI support for text and image submissions, with cloud-based media management.</li>
+              <li>Developed MongoDB-backed persistent chat storage and user-specific conversation management.</li>
+            </ul>
+            <div class="stack"><span>React.js</span><span>Express.js</span><span>Node.js</span><span>MongoDB</span><span>Clerk</span><span>SSE</span><span>REST APIs</span><span>ImageKit</span></div>
+            <a class="project-link" href="https://github.com/IS3004?tab=repositories" target="_blank" rel="noopener noreferrer">Explore GitHub repositories ↗</a>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-top"><h3>⚙️ CPU Scheduling Simulator</h3><span class="date">Feb 2025</span></div>
+            <p class="project-desc">A web-based CPU scheduling simulator that helps users run, compare and visualize common process-scheduling algorithms.</p>
+            <ul>
+              <li>Implemented <strong>FCFS, SJF, Priority and Round Robin</strong> scheduling algorithms to simulate process execution.</li>
+              <li>Added validation for arrival time, burst time and priority to prevent invalid process configurations.</li>
+              <li>Used Gantt charts and performance graphs to illustrate turnaround, waiting, response and completion times, improving visualization clarity by <strong>90%</strong>.</li>
+              <li>Built a responsive interface with interactive tables and animations, increasing user engagement by <strong>75%</strong>.</li>
+            </ul>
+            <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React.js</span><span>Chart.js</span><span>Highcharts</span><span>CanvasJS</span><span>Bootstrap</span></div>
+            <a class="project-link" href="https://github.com/IS3004?tab=repositories" target="_blank" rel="noopener noreferrer">Explore GitHub repositories ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="container">
+        <span class="section-kicker">04 — Achievements</span>
+        <h2 class="section-title">Milestones &amp; <span>coding profiles</span></h2>
+        <div class="ach-grid reveal">
+          <article class="achievement"><div class="icon">🥇</div><h3>HackerRank — 3-Star Gold</h3><p>Earned a 3-star Gold Badge after solving 50+ Problem Solving challenges in C++.</p></article>
+          <article class="achievement"><div class="icon">🏅</div><h3>Codeforces — 200+ Problems</h3><p>Solved over 200 problems with a maximum rating of 950.</p></article>
+          <article class="achievement"><div class="icon">💻</div><h3>CodeChef — 50+ Problems</h3><p>Solved around 50 programming problems.</p></article>
+          <article class="achievement"><div class="icon">🚀</div><h3>AGGLOMERATION 1.0</h3><p>Participated in the hackathon hosted by IIT (ISM) Dhanbad.</p></article>
+          <article class="achievement"><div class="icon">🌐</div><h3>Google Upskill Launchpad</h3><p>Completed Google's Upskill Launchpad Program 2025.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="contact">
+      <div class="container">
+        <div class="cta-panel">
+          <div><span class="section-kicker">05 — Contact</span><h2 class="section-title" style="margin:0">Let's build something <span>great</span>.</h2><p>I'm open to software engineering opportunities, internships and collaborations.</p></div>
+          <a class="btn primary" href="mailto:israelpallipati@gmail.com">Get in touch ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Designed &amp; built by <strong>Pallipati Israel</strong> · <a href="mailto:israelpallipati@gmail.com">Email</a> · <a href="https://github.com/IS3004" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/pallipati-israel1234/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <p style="margin-top:.45rem">B.Tech CSE · IIT (ISM) Dhanbad · Expected 2027</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const sections = document.querySelectorAll('main section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 110) current = section.id;
+      });
+      links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current));
+    }, {passive:true});
+  </script>
+</body>
+</html>
